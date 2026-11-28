@@ -16,12 +16,26 @@ var employees = new List<Employee>
     new Employee { Id = 2, Department = "IT", Name = "Eme" },
 };
 app.MapGet("/api/employees", () => employees);
+app.MapGet("/api/employees/{id}", (int id)=>
+{
+    var employee = employees.FirstOrDefault(employees => employees.Id == id);
+    if (employee != null)
+    {
+        return Results.Ok(employee);
+    }
+    else
+    {
+        return Results.NotFound();
+    }
+});
+
 app.MapGet("/hello", () => "Welcome to employee management system");
 app.UseSwagger();
 app.UseSwaggerUI();
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
+    
     app.MapOpenApi();
 }
 
