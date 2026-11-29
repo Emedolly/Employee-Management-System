@@ -8,7 +8,16 @@ POST http://localhost:5000/api/employees
 Content-Type: application/json
 
 {
-  "id": 4,
-  "name": "emma",
-  "department": "IT"
+  "id":3,
+  "name":"Dolly",
+  "Department":"DEV"
 }
+###
+
+GET http://localhost:5000/api/employees
+
+###
+GET http://localhost:5000/api/employees/2
+
+###
+GET http://localhost:5000/api/employees/99
