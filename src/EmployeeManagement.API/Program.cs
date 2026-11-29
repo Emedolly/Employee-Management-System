@@ -28,7 +28,11 @@ app.MapGet("/api/employees/{id}", (int id)=>
         return Results.NotFound();
     }
 });
-
+app.MapPost("/api/employees", (Employee newEmployee) =>
+{
+    employees.Add(newEmployee);
+    return Results.Ok(newEmployee);
+});
 app.MapGet("/hello", () => "Welcome to employee management system");
 app.UseSwagger();
 app.UseSwaggerUI();
