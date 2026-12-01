@@ -33,6 +33,20 @@ app.MapPost("/api/employees", (Employee newEmployee) =>
     employees.Add(newEmployee);
     return Results.Ok(newEmployee);
 });
+app.MapPut("/api/employees/{id}", (int id, Employee updateEmployee) =>
+{
+    var employee = employees.FirstOrDefault(employees=>employees.Id == id);
+    if (employee != null)
+    {
+        employee.Name = updateEmployee.Name;
+        employee.Department = updateEmployee.Department;
+        return Results.Ok(employee);
+    }
+    else
+    {
+        return Results.NotFound();
+    }
+});
 app.MapGet("/hello", () => "Welcome to employee management system");
 app.UseSwagger();
 app.UseSwaggerUI();
