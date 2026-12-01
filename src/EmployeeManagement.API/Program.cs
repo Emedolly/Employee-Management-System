@@ -47,6 +47,19 @@ app.MapPut("/api/employees/{id}", (int id, Employee updateEmployee) =>
         return Results.NotFound();
     }
 });
+app.MapDelete("/api/employees/{id}", (int id) =>
+{
+    var employee = employees.FirstOrDefault(employee => employee.Id == id);
+    if (employee != null)
+    {
+        employees.Remove(employee);
+        return Results.Ok(employee);
+    }
+    else
+    {
+        return Results.NotFound();
+    }
+});
 app.MapGet("/hello", () => "Welcome to employee management system");
 app.UseSwagger();
 app.UseSwaggerUI();

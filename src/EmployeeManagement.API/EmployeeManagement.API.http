@@ -31,3 +31,6 @@ Content-Type: application/json
   "name": "Dolly Updated",
   "department": "Engineering"
 }
+
+###
+DELETE http://localhost:5000/api/employees/2
