@@ -21,3 +21,13 @@ GET http://localhost:5000/api/employees/2
 
 ###
 GET http://localhost:5000/api/employees/99
+
+###
+PUT http://localhost:5000/api/employees/1
+Content-Type: application/json
+
+{
+  "id": 1,
+  "name": "Dolly Updated",
+  "department": "Engineering"
+}
