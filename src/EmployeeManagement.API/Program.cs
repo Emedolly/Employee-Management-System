@@ -34,6 +34,10 @@ app.MapPost("/api/employees", (Employee newEmployee) =>
     {
         return Results.BadRequest("Name and department should be valid ");
     }
+    else if (employees.Any(employee => employee.Id == newEmployee.Id))
+    {
+        return Results.Conflict("Id already exists");
+    }
     else
     {
         employees.Add(newEmployee);
