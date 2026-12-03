@@ -34,3 +34,23 @@ Content-Type: application/json
 
 ###
 DELETE http://localhost:5000/api/employees/2
+
+###
+POST http://localhost:5000//api/employees
+Content-Type: application/json
+
+{
+  "id": 5,
+  "name": "",
+  "department": ""
+}
+
+###
+POST http://localhost:5000/api/employees
+Content-Type: application/json
+
+{
+  "id":5,
+  "Name":"Emma",
+  "Department": "Finance"
+}

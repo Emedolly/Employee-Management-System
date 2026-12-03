@@ -30,8 +30,15 @@ app.MapGet("/api/employees/{id}", (int id)=>
 });
 app.MapPost("/api/employees", (Employee newEmployee) =>
 {
-    employees.Add(newEmployee);
-    return Results.Ok(newEmployee);
+    if (string.IsNullOrWhiteSpace(newEmployee.Name) || string.IsNullOrWhiteSpace(newEmployee.Department))
+    {
+        return Results.BadRequest("Name and department should be valid ");
+    }
+    else
+    {
+        employees.Add(newEmployee);
+        return Results.Ok(newEmployee);
+    }
 });
 app.MapPut("/api/employees/{id}", (int id, Employee updateEmployee) =>
 {
