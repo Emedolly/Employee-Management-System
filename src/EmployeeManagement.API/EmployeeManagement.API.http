@@ -54,3 +54,6 @@ Content-Type: application/json
   "Name":"Emma",
   "Department": "Finance"
 }
+
+###
+GET http://localhost:5000/api/departments

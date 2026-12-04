@@ -71,6 +71,10 @@ app.MapDelete("/api/employees/{id}", (int id) =>
         return Results.NotFound();
     }
 });
+app.MapGet("/api/departments", () =>
+{
+    return Results.Ok( employees.Select(e => e.Department).Distinct());
+});
 app.MapGet("/hello", () => "Welcome to employee management system");
 app.UseSwagger();
 app.UseSwaggerUI();
