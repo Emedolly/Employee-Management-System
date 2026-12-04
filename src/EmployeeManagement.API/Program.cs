@@ -75,6 +75,18 @@ app.MapGet("/api/departments", () =>
 {
     return Results.Ok( employees.Select(e => e.Department).Distinct());
 });
+app.MapGet("/api/employees/department/{department}", (string department) =>
+{
+   var department1 = employees.Where(employees=>employees.Department == department).ToList();
+   if (department1 != null)
+   {
+       return Results.Ok(department1);
+   }
+   else
+   {
+       return Results.NotFound();
+   }
+});
 app.MapGet("/hello", () => "Welcome to employee management system");
 app.UseSwagger();
 app.UseSwaggerUI();

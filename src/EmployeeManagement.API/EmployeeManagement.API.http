@@ -57,3 +57,6 @@ Content-Type: application/json
 
 ###
 GET http://localhost:5000/api/departments
+
+###
+GET http://localhost:5000/api/employees/department/HR
